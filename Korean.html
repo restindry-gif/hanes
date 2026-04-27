@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>마케팅 제안서 | 코리안 수육순대국 × 마그네이트코리아</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #C0392B;
+    --red-dark: #96281B;
+    --red-light: #FDF0EE;
+    --red-mid: #F5D5D1;
+    --dark: #111111;
+    --mid: #444444;
+    --gray: #888888;
+    --light: #F7F7F7;
+    --border: #E5E0DE;
+    --white: #FFFFFF;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'Noto Sans KR',sans-serif; background:var(--white); color:var(--dark); overflow-x:hidden; }
+
+  nav {
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    padding:18px 48px; background:rgba(255,255,255,0.96);
+    backdrop-filter:blur(12px); border-bottom:1px solid var(--border);
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .nav-logo { font-family:'DM Mono',monospace; font-size:12px; letter-spacing:.15em; color:var(--mid); }
+  .nav-logo span { color:var(--red); }
+  .nav-links { display:flex; gap:28px; }
+  .nav-links a { font-size:12px; color:var(--gray); text-decoration:none; letter-spacing:.06em; transition:color .2s; }
+  .nav-links a:hover { color:var(--red); }
+
+  .hero {
+    min-height:100vh; display:flex; flex-direction:column; justify-content:flex-end;
+    padding:0 64px 80px; position:relative; overflow:hidden; background:var(--white);
+  }
+  .hero-accent {
+    position:absolute; top:0; right:0; width:52%; height:100%;
+    background:linear-gradient(135deg, var(--red-light) 0%, #FAEAE7 100%);
+    clip-path:polygon(18% 0, 100% 0, 100% 100%, 0% 100%);
+  }
+  .hero-dots {
+    position:absolute; top:0; right:0; width:52%; height:100%; opacity:.3;
+    clip-path:polygon(18% 0, 100% 0, 100% 100%, 0% 100%);
+    background-image:radial-gradient(circle, var(--red) 1px, transparent 1px);
+    background-size:28px 28px;
+  }
+  .hero-eyebrow {
+    font-family:'DM Mono',monospace; font-size:11px; letter-spacing:.25em; text-transform:uppercase;
+    color:var(--red); margin-bottom:22px; position:relative; display:flex; align-items:center; gap:12px;
+  }
+  .hero-eyebrow::before { content:''; width:32px; height:1px; background:var(--red); display:inline-block; }
+  .hero-title {
+    font-family:'Noto Serif KR',serif; font-size:clamp(46px,7vw,100px);
+    font-weight:900; line-height:1.02; letter-spacing:-.02em; position:relative;
+  }
+  .hero-title em { font-style:normal; color:var(--red); }
+  .hero-subtitle { margin-top:28px; font-size:15px; color:var(--gray); line-height:1.8; max-width:480px; position:relative; }
+  .hero-meta { margin-top:48px; display:flex; gap:0; position:relative; }
+  .hero-meta-item { padding:20px 32px; background:var(--white); border:1px solid var(--border); }
+  .hero-meta-item + .hero-meta-item { border-left:none; }
+  .hero-meta-label { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--gray); margin-bottom:4px; }
+  .hero-meta-val { font-size:14px; font-weight:700; color:var(--dark); }
+  .hero-cta { margin-top:32px; display:flex; gap:16px; align-items:center; position:relative; }
+  .btn-primary { display:inline-flex; align-items:center; gap:10px; background:var(--red); color:var(--white); padding:16px 32px; font-size:14px; font-weight:700; letter-spacing:.05em; text-decoration:none; transition:background .2s,transform .15s; }
+  .btn-primary:hover { background:var(--red-dark); transform:translateY(-1px); }
+  .btn-ghost { display:inline-flex; align-items:center; gap:8px; color:var(--mid); font-size:13px; text-decoration:none; border:1px solid var(--border); padding:16px 24px; transition:border-color .2s,color .2s; }
+  .btn-ghost:hover { border-color:var(--red); color:var(--red); }
+  .hero-num { position:absolute; right:64px; bottom:60px; font-family:'DM Mono',monospace; font-size:130px; font-weight:500; line-height:1; color:rgba(192,57,43,.06); user-select:none; }
+
+  section { padding:100px 64px; }
+  .section-label { font-family:'DM Mono',monospace; font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:var(--red); margin-bottom:14px; display:flex; align-items:center; gap:12px; }
+  .section-label::after { content:''; flex:1; max-width:48px; height:1px; background:var(--red-mid); }
+  .section-title { font-family:'Noto Serif KR',serif; font-size:clamp(28px,4vw,46px); font-weight:700; line-height:1.2; margin-bottom:14px; }
+  .section-desc { font-size:14px; color:var(--gray); line-height:1.8; max-width:560px; }
+  .section-header { margin-bottom:56px; }
+
+  #goals { background:var(--light); }
+  .goals-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border); border:1px solid var(--border); }
+  .goal-item { background:var(--white); padding:36px 30px; position:relative; overflow:hidden; transition:background .2s; }
+  .goal-item::after { content:''; position:absolute; bottom:0; left:0; right:0; height:3px; background:var(--red); transform:scaleX(0); transform-origin:left; transition:transform .3s; }
+  .goal-item:hover { background:var(--red-light); }
+  .goal-item:hover::after { transform:scaleX(1); }
+  .goal-num { font-family:'DM Mono',monospace; font-size:11px; color:var(--red); margin-bottom:12px; }
+  .goal-title { font-size:15px; font-weight:700; margin-bottom:8px; }
+  .goal-desc { font-size:13px; color:var(--gray); line-height:1.7; }
+
+  #services { background:var(--white); }
+  .services-list { border:1px solid var(--border); }
+  .service-item { border-bottom:1px solid var(--border); overflow:hidden; }
+  .service-item:last-child { border-bottom:none; }
+  .service-header { display:flex; align-items:center; gap:24px; padding:26px 32px; cursor:pointer; background:var(--white); transition:background .2s; }
+  .service-header:hover, .service-item.open .service-header { background:var(--red-light); }
+  .service-item.open .service-header { border-bottom:1px solid var(--red-mid); }
+  .service-num { font-family:'DM Mono',monospace; font-size:12px; color:var(--red); width:26px; flex-shrink:0; }
+  .service-name { font-size:16px; font-weight:700; flex:1; }
+  .service-price { font-family:'DM Mono',monospace; font-size:13px; color:var(--red); white-space:nowrap; }
+  .service-arrow { width:24px; height:24px; flex-shrink:0; border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:16px; color:var(--gray); transition:transform .25s,background .2s,color .2s,border-color .2s; }
+  .service-item.open .service-arrow { transform:rotate(45deg); background:var(--red); color:var(--white); border-color:var(--red); }
+  .service-body { max-height:0; overflow:hidden; transition:max-height .45s ease; }
+  .service-item.open .service-body { max-height:1200px; }
+  .service-body-inner { padding:28px 32px 32px 82px; }
+  .svc-table { width:100%; border-collapse:collapse; font-size:13px; }
+  .svc-table th { text-align:left; padding:10px 16px; background:var(--red); color:var(--white); font-size:11px; letter-spacing:.08em; font-family:'DM Mono',monospace; }
+  .svc-table td { padding:13px 16px; border-bottom:1px solid var(--border); color:var(--mid); line-height:1.65; vertical-align:top; }
+  .svc-table tr:last-child td { border-bottom:none; }
+  .svc-table .pc { color:var(--red); font-weight:700; font-family:'DM Mono',monospace; white-space:nowrap; }
+  .svc-note { margin-top:14px; padding:12px 16px; background:var(--red-light); border-left:3px solid var(--red); font-size:12px; color:var(--mid); line-height:1.8; }
+
+  .apt-section { margin-top:28px; }
+  .apt-title { font-family:'DM Mono',monospace; font-size:11px; letter-spacing:.15em; text-transform:uppercase; color:var(--red); margin-bottom:16px; display:flex; align-items:center; gap:8px; }
+  .apt-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+  .apt-card { background:var(--white); border:1px solid var(--border); padding:14px 16px; transition:border-color .2s,background .2s; }
+  .apt-card:hover { border-color:var(--red); background:var(--red-light); }
+  .apt-name { font-size:13px; font-weight:600; margin-bottom:8px; }
+  .apt-row { display:flex; align-items:center; gap:8px; }
+  .apt-bar-bg { flex:1; height:4px; background:var(--red-mid); border-radius:2px; overflow:hidden; }
+  .apt-bar { height:100%; background:var(--red); border-radius:2px; transition:width .9s ease; width:0; }
+  .apt-count { font-family:'DM Mono',monospace; font-size:12px; color:var(--red); font-weight:500; }
+  .apt-total { margin-top:10px; padding:16px 20px; background:var(--red); display:flex; justify-content:space-between; align-items:center; }
+  .apt-total-label { font-size:13px; font-weight:700; color:var(--white); }
+  .apt-total-val { font-family:'DM Mono',monospace; font-size:20px; color:var(--white); }
+
+  #estimate { background:var(--light); }
+  .est-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .est-block { background:var(--white); border:1px solid var(--border); overflow:hidden; }
+  .est-head { padding:18px 24px; background:var(--dark); color:var(--white); font-family:'DM Mono',monospace; font-size:11px; letter-spacing:.15em; text-transform:uppercase; }
+  .est-row { display:flex; justify-content:space-between; align-items:center; padding:14px 24px; border-bottom:1px solid var(--border); gap:16px; }
+  .est-row:last-of-type { border-bottom:none; }
+  .est-label { font-size:13px; color:var(--mid); }
+  .est-badge { display:inline-block; background:var(--red-light); color:var(--red); font-size:10px; padding:2px 8px; margin-left:6px; font-family:'DM Mono',monospace; }
+  .est-val { font-family:'DM Mono',monospace; font-size:13px; color:var(--dark); font-weight:500; white-space:nowrap; }
+  .est-total { padding:18px 24px; background:var(--red); display:flex; justify-content:space-between; align-items:center; }
+  .est-total-label { font-size:13px; font-weight:700; color:var(--white); }
+  .est-total-val { font-family:'DM Mono',monospace; font-size:20px; color:var(--white); }
+  .est-note { padding:12px 24px; font-size:11px; color:var(--gray); line-height:1.7; background:var(--white); border-top:1px solid var(--border); }
+  .est-full { grid-column:1/-1; }
+  .est-full-inner { padding:28px 32px; display:grid; grid-template-columns:1fr 1fr; gap:40px; }
+  .sub-label { font-family:'DM Mono',monospace; font-size:11px; letter-spacing:.15em; color:var(--red); margin-bottom:14px; }
+  .kw-tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:4px; }
+  .kw-tag { padding:6px 14px; border:1px solid var(--border); font-size:12px; color:var(--mid); font-family:'DM Mono',monospace; cursor:default; transition:all .2s; }
+  .kw-tag.rec { background:var(--red); border-color:var(--red); color:var(--white); }
+  .kw-tag:hover { border-color:var(--red); color:var(--red); }
+  .kw-tag.rec:hover { background:var(--red-dark); }
+
+  #timeline { background:var(--white); }
+  .tl-wrap { display:flex; flex-direction:column; gap:0; }
+  .tl-item {
+    display:flex; gap:0;
+    border-bottom:1px solid var(--border); position:relative;
+  }
+  .tl-item:last-child { border-bottom:none; }
+  .tl-left {
+    flex-shrink:0; width:140px;
+    padding:28px 20px 28px 0;
+    display:flex; flex-direction:column; align-items:flex-end; justify-content:flex-start;
+    border-right:2px solid var(--red-mid);
+    position:relative;
+  }
+  .tl-dot {
+    position:absolute; right:-7px; top:32px;
+    width:12px; height:12px; background:var(--red); border-radius:50%;
+    border:3px solid var(--white); box-shadow:0 0 0 2px var(--red);
+    flex-shrink:0;
+  }
+  .tl-step { font-family:'DM Mono',monospace; font-size:11px; color:var(--red); margin-bottom:4px; white-space:nowrap; }
+  .tl-period { font-size:11px; color:var(--gray); white-space:nowrap; }
+  .tl-right { padding:28px 0 28px 28px; flex:1; min-width:0; }
+  .tl-task { font-size:15px; font-weight:700; margin-bottom:8px; }
+  .tl-detail { font-size:13px; color:var(--gray); line-height:1.7; }
+  .tl-out { display:inline-flex; align-items:center; gap:6px; margin-top:10px; padding:5px 12px; background:var(--red-light); border:1px solid var(--red-mid); font-size:11px; color:var(--red); font-family:'DM Mono',monospace; }
+
+  #references { background:var(--light); }
+  .ref-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; }
+  .ref-item { background:var(--white); border:1px solid var(--border); padding:20px; text-decoration:none; display:flex; flex-direction:column; gap:10px; transition:border-color .2s,box-shadow .2s; }
+  .ref-item:hover { border-color:var(--red); box-shadow:0 4px 20px rgba(192,57,43,.1); }
+  .ref-brand { font-size:13px; font-weight:700; color:var(--dark); line-height:1.4; }
+  .ref-link { font-family:'DM Mono',monospace; font-size:10px; color:var(--red); }
+
+  #about { background:var(--white); }
+  .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start; }
+  .about-table { width:100%; border-collapse:collapse; }
+  .about-table tr { border-bottom:1px solid var(--border); }
+  .about-table td { padding:18px 0; font-size:14px; vertical-align:top; }
+  .about-table td:first-child { font-family:'DM Mono',monospace; font-size:11px; color:var(--red); width:120px; letter-spacing:.06em; padding-top:20px; }
+  .about-table td:last-child { color:var(--mid); line-height:1.8; }
+  .stat-box { padding:28px 32px; background:var(--red-light); border:1px solid var(--red-mid); margin-bottom:16px; }
+  .stat-label { font-family:'DM Mono',monospace; font-size:11px; color:var(--red); letter-spacing:.15em; margin-bottom:8px; }
+  .stat-num { font-family:'Noto Serif KR',serif; font-size:52px; font-weight:900; color:var(--red); line-height:1; }
+  .stat-unit { font-size:16px; color:var(--gray); }
+  .stat-desc { font-size:12px; color:var(--gray); margin-top:6px; }
+
+  #contract { background:var(--light); }
+  .contract-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .contract-list { border:1px solid var(--border); overflow:hidden; }
+  .contract-item { display:flex; border-bottom:1px solid var(--border); }
+  .contract-item:last-child { border-bottom:none; }
+  .contract-bullet { width:52px; flex-shrink:0; background:var(--red); color:var(--white); display:flex; align-items:center; justify-content:center; font-family:'DM Mono',monospace; font-size:11px; }
+  .contract-text { padding:18px 20px; font-size:14px; color:var(--mid); line-height:1.7; background:var(--white); }
+  .contact-box { background:var(--red); padding:40px; display:flex; flex-direction:column; justify-content:space-between; gap:32px; }
+  .contact-sub { font-family:'DM Mono',monospace; font-size:11px; color:rgba(255,255,255,.7); letter-spacing:.15em; margin-bottom:8px; }
+  .contact-co { font-family:'Noto Serif KR',serif; font-size:26px; font-weight:700; color:var(--white); }
+  .contact-info { font-size:14px; color:rgba(255,255,255,.9); line-height:2.2; }
+  .contact-info a { color:var(--white); text-decoration:none; }
+  .contact-info a:hover { text-decoration:underline; }
+
+  .closing { padding:100px 64px; background:var(--red); text-align:center; position:relative; overflow:hidden; }
+  .closing::before { content:''; position:absolute; inset:0; background:repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(255,255,255,.03) 40px,rgba(255,255,255,.03) 80px); }
+  .closing-title { font-family:'Noto Serif KR',serif; font-size:clamp(22px,3.5vw,40px); font-weight:900; color:var(--white); line-height:1.4; position:relative; }
+
+  footer { padding:32px 64px; background:var(--dark); display:flex; justify-content:space-between; align-items:center; }
+  .footer-logo { font-family:'DM Mono',monospace; font-size:11px; letter-spacing:.15em; color:var(--gray); }
+  .footer-logo span { color:var(--red); }
+  .footer-copy { font-size:11px; color:rgba(255,255,255,.2); }
+
+  .fade-in { opacity:0; transform:translateY(20px); transition:opacity .6s ease,transform .6s ease; }
+  .fade-in.visible { opacity:1; transform:none; }
+
+  @media(max-width:768px){
+    section { padding:56px 20px; }
+    .hero { padding:0 20px 60px; }
+    .hero-accent,.hero-dots,.hero-num { display:none; }
+    .hero-title { font-size:40px; }
+    .hero-meta { flex-wrap:wrap; }
+    .hero-meta-item { padding:14px 20px; }
+    .hero-cta { flex-wrap:wrap; }
+    nav { padding:14px 20px; }
+    .nav-links { display:none; }
+
+    .goals-grid { grid-template-columns:1fr 1fr; }
+
+    .service-header { padding:18px 16px; gap:10px; }
+    .service-name { font-size:14px; }
+    .service-price { display:none; }
+    .service-body-inner { padding:20px 16px; }
+
+    .apt-grid { grid-template-columns:1fr 1fr; }
+
+    .est-grid { grid-template-columns:1fr; }
+    .est-full-inner { grid-template-columns:1fr; gap:24px; }
+
+    .tl-left { width:88px; padding:20px 14px 20px 0; }
+    .tl-right { padding:20px 0 20px 18px; }
+    .tl-task { font-size:14px; }
+    .tl-detail { font-size:12px; }
+
+    .ref-grid { grid-template-columns:1fr 1fr; }
+    .about-grid { grid-template-columns:1fr; gap:32px; }
+    .contract-grid { grid-template-columns:1fr; }
+    footer { flex-direction:column; gap:10px; text-align:center; padding:24px 20px; }
+    .closing { padding:60px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo"><span>MAGNATE</span> KOREA</div>
+  <div class="nav-links">
+    <a href="#goals">목표</a><a href="#services">서비스</a><a href="#estimate">견적</a>
+    <a href="#timeline">일정</a><a href="#references">레퍼런스</a><a href="#contract">계약</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-accent"></div>
+  <div class="hero-dots"></div>
+  <div class="hero-eyebrow">Marketing Proposal 2026</div>
+  <h1 class="hero-title">코리안<br><em>수육순대국</em><br>마케팅 제안서</h1>
+  <p class="hero-subtitle">동래 온천점 오픈을 맞아 — 플레이스 최적화부터 인플루언서 마케팅까지<br>통합 디지털 솔루션을 제안드립니다.</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item"><div class="hero-meta-label">제안사</div><div class="hero-meta-val">마그네이트코리아</div></div>
+    <div class="hero-meta-item"><div class="hero-meta-label">대상</div><div class="hero-meta-val">동래 온천점</div></div>
+    <div class="hero-meta-item"><div class="hero-meta-label">제안일</div><div class="hero-meta-val">2026년 4월</div></div>
+    <div class="hero-meta-item"><div class="hero-meta-label">서비스</div><div class="hero-meta-val">5개 항목</div></div>
+  </div>
+  <div class="hero-cta">
+    <a href="#services" class="btn-primary">서비스 보기 →</a>
+    <a href="#estimate" class="btn-ghost">견적 바로가기</a>
+  </div>
+  <div class="hero-num">MK</div>
+</section>
+
+<section id="goals">
+  <div class="section-header fade-in">
+    <div class="section-label">01 — Objectives</div>
+    <h2 class="section-title">제안 배경 및 목표</h2>
+    <p class="section-desc">신규 오픈 초기 브랜드 인지도 확보와 지역 고객 유입을 위한 통합 마케팅 전략</p>
+  </div>
+  <div class="goals-grid fade-in">
+    <div class="goal-item"><div class="goal-num">01</div><div class="goal-title">검색 상위 노출</div><div class="goal-desc">네이버 플레이스·검색광고 지역 키워드 상위 포지셔닝</div></div>
+    <div class="goal-item"><div class="goal-num">02</div><div class="goal-title">신뢰도·리뷰 구축</div><div class="goal-desc">영수증 리뷰·방문 트래픽 저장 유도로 플레이스 신뢰도 강화</div></div>
+    <div class="goal-item"><div class="goal-num">03</div><div class="goal-title">지역 밀착 공략</div><div class="goal-desc">아파트 엘리베이터·당근광고로 동래·온천동 거주민 직접 공략</div></div>
+    <div class="goal-item"><div class="goal-num">04</div><div class="goal-title">SNS 바이럴 확산</div><div class="goal-desc">먹스타 맛집 인플루언서 협찬 촬영으로 인스타 바이럴</div></div>
+    <div class="goal-item"><div class="goal-num">05</div><div class="goal-title">블로그 검색 유입</div><div class="goal-desc">키워드 최적화 블로그 리뷰 상위노출로 지속적 유기 유입</div></div>
+    <div class="goal-item"><div class="goal-num">06</div><div class="goal-title">프랜차이즈 확장 대응</div><div class="goal-desc">추가 지점 10만원 복사 등록으로 전국 확장 시 비용 최소화</div></div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="section-header fade-in">
+    <div class="section-label">02 — Services</div>
+    <h2 class="section-title">서비스 구성</h2>
+    <p class="section-desc">항목을 클릭하면 상세 내용을 확인하실 수 있습니다</p>
+  </div>
+  <div class="services-list fade-in">
+
+    <div class="service-item">
+      <div class="service-header" onclick="toggleSvc(this)">
+        <span class="service-num">①</span>
+        <span class="service-name">네이버 플레이스 최적화</span>
+        <span class="service-price">최초 350,000원 / 추가지점 100,000원</span>
+        <div class="service-arrow">+</div>
+      </div>
+      <div class="service-body"><div class="service-body-inner">
+        <table class="svc-table">
+          <thead><tr><th style="width:22%">구분</th><th>내용</th><th style="width:18%">금액</th></tr></thead>
+          <tbody>
+            <tr><td>최초 세팅 (1회)</td><td>AI 기반 음식 사진 편집·등록, 프로필·메뉴 정보 최적화, 영수증 리뷰 상품 기획·등록, 키워드·해시태그 세팅, 운영 가이드 제공, 당근광고 세팅 포함</td><td class="pc">350,000원</td></tr>
+            <tr><td>추가 지점 복사 등록</td><td>기존 세팅 포맷 그대로 복사, 지점별 주소·전화·사진 교체 등록, 당근광고 세팅 포함</td><td class="pc">100,000원/지점</td></tr>
+          </tbody>
+        </table>
+        <div class="svc-note">※ 추가 지점은 동일 브랜드 포맷 적용으로 빠른 세팅 가능 (전국 지점 확장 대응)</div>
+      </div></div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-header" onclick="toggleSvc(this)">
+        <span class="service-num">②</span>
+        <span class="service-name">네이버 검색광고 세팅</span>
+        <span class="service-price">최초 300,000원 / 추가지점 100,000원</span>
+        <div class="service-arrow">+</div>
+      </div>
+      <div class="service-body"><div class="service-body-inner">
+        <table class="svc-table">
+          <thead><tr><th style="width:22%">구분</th><th>내용</th><th style="width:18%">금액</th></tr></thead>
+          <tbody>
+            <tr><td>최초 세팅 (1회)</td><td>지역 타겟 핵심 키워드 발굴 (30개+), 캠페인 구조 설계·광고 소재 작성, 입찰 전략·예산 배분 설정, 1개월 운영 모니터링·성과 리포트</td><td class="pc">300,000원</td></tr>
+            <tr><td>추가 지점 세팅</td><td>기존 캠페인 구조 복사, 지점별 지역 키워드 교체 등록, 당근세팅 포함</td><td class="pc">100,000원/지점</td></tr>
+          </tbody>
+        </table>
+        <div class="svc-note">※ 광고 집행 예산(매체비)은 별도 광고주 계정에 직접 카드등록 / 권장 예산: 월 200,000~400,000원</div>
+      </div></div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-header" onclick="toggleSvc(this)">
+        <span class="service-num">③</span>
+        <span class="service-name">네이버 플레이스 방문 트래픽 &amp; 리뷰</span>
+        <span class="service-price">100원/건~</span>
+        <div class="service-arrow">+</div>
+      </div>
+      <div class="service-body"><div class="service-body-inner">
+        <table class="svc-table">
+          <thead><tr><th style="width:22%">항목</th><th>내용</th><th style="width:18%">단가</th></tr></thead>
+          <tbody>
+            <tr><td>실방문자 유입+저장</td><td>실제 방문자 플레이스 유입 및 저장 유도 (하루 300명 × 30일 = 9,000건)</td><td class="pc">100원/건</td></tr>
+            <tr><td>영수증 리뷰</td><td>영수증 인증 리뷰 (사진 추가 무료)</td><td class="pc">2,500원/건</td></tr>
+            <tr><td>블로그 베이직</td><td>비실명 계정 배포 (가장 많이 팔리는 기본 상품)</td><td class="pc">1,500원/건</td></tr>
+            <tr><td>블로그 디럭스</td><td>글자수 500자, 사진 3장 이상</td><td class="pc">3,000원/건</td></tr>
+            <tr><td>블로그 프리미엄</td><td>글자수 1,000자, 사진 10장 이상</td><td class="pc">10,000원/건</td></tr>
+          </tbody>
+        </table>
+        <div class="svc-note">※ 블로그 상위 노출은 모든 세팅 완료 후 실제 고객 유입 시점에 진행이 적합합니다<br>※ 상위노출 견적은 주·월마다 변동이 있어 집행 시기에 키워드 분석과 함께 제안드립니다</div>
+      </div></div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-header" onclick="toggleSvc(this)">
+        <span class="service-num">④</span>
+        <span class="service-name">아파트 엘리베이터 광고</span>
+        <span class="service-price">10,000~12,000원/대</span>
+        <div class="service-arrow">+</div>
+      </div>
+      <div class="service-body"><div class="service-body-inner">
+        <table class="svc-table">
+          <thead><tr><th style="width:22%">항목</th><th>내용</th><th style="width:18%">금액</th></tr></thead>
+          <tbody>
+            <tr><td>광고 집행</td><td>동래구 아파트 엘리베이터 디지털 광고판 / 아파트별 선택 송출 / 전국 확장 가능</td><td class="pc">10,000~12,000원/대</td></tr>
+            <tr><td>영상 제작 대행</td><td>15초 세로형 Full HD (1080×1920) / 자막·BGM·브랜드 컬러 적용</td><td class="pc">별도 협의</td></tr>
+          </tbody>
+        </table>
+        <div class="svc-note">※ 송출 대수에 따라 총 비용 결정 (예: 100대 × 10,000원 = 월 1,000,000원)<br>※ 동래구 외 타 지역·전국 송출 가능 / 아파트 단지별 선택 가능</div>
+
+        <div class="apt-section">
+          <div class="apt-title">📍 동래구 송출 가능 아파트 리스트 — 총 335대</div>
+          <div class="apt-grid" id="aptGrid">
+            <div class="apt-card" data-n="4"><div class="apt-name">부산동래롯데캐슬퀸</div><div class="apt-row"><div class="apt-bar-bg"><div class="apt-bar"></div></div><div class="apt-count">4대</div></div></div>
+            <div class="apt-card" data-n="43"><div class="apt-name">부산반도스카이큐브</div><div class="apt-row"><div class="apt-bar-bg"><div class="apt-bar"></div></div><div class="apt-count">43대</div></div></div>
+            <div class="apt-card" data-n="11"><div class="apt-name">동래센트럴파크하이츠 1단지</div><div class="apt-row"><div class="apt-bar-bg"><div class="apt-bar"></div></div><div class="apt-count">11대</div></div></div>
+            <div class="apt-card" data-n="3"><div class="apt-name">온전동한진스카이뷰</div><div class="apt-row"><div class="apt-bar-bg"><div class="apt-bar"></div></div><div class="apt-count">3대</div></div></div>
+            <div class="apt-card" data-n="17"><div class="apt-name">동래센트럴파크하이츠 2단지</div><div class="apt-row"><div class="apt-bar-bg"><div class="apt-bar"></div></div><div class="apt-count">17대</div></div></div>
+            <div class="apt-card" data-n="100"><div class="apt-name">동래래미안아이파크아파트</div><div class="apt-row"><div class="apt-bar-bg"><div class="apt-bar"></div></div><div class="apt-count">100대</div></div></div>
+            <div class="apt-card" data-n="22"><div class="apt-name">SKHUBSKY</div><div class="apt-row"><div class="apt-bar-bg"><div class="apt-bar"></div></div><div class="apt-count">22대</div></div></div>
+            <div class="apt-card" data-n="6"><div class="apt-name">더샵온전헤리티지아파트</div><div class="apt-row"><div class="apt-bar-bg"><div class="apt-bar"></div></div><div class="apt-count">6대</div></div></div>
+            <div class="apt-card" data-n="16"><div class="apt-name">명륜자이</div><div class="apt-row"><div class="apt-bar-bg"><div class="apt-bar"></div></div><div class="apt-count">16대</div></div></div>
+            <div class="apt-card" data-n="21"><div class="apt-name">부산사직KCC스위첸</div><div class="apt-row"><div class="apt-bar-bg"><div class="apt-bar"></div></div><div class="apt-count">21대</div></div></div>
+            <div class="apt-card" data-n="14"><div class="apt-name">부산동래삼정그린코아</div><div class="apt-row"><div class="apt-bar-bg"><div class="apt-bar"></div></div><div class="apt-count">14대</div></div></div>
+            <div class="apt-card" data-n="16"><div class="apt-name">포레나동래아파트</div><div class="apt-row"><div class="apt-bar-bg"><div class="apt-bar"></div></div><div class="apt-count">16대</div></div></div>
+            <div class="apt-card" data-n="14"><div class="apt-name">더샵동래</div><div class="apt-row"><div class="apt-bar-bg"><div class="apt-bar"></div></div><div class="apt-count">14대</div></div></div>
+            <div class="apt-card" data-n="3"><div class="apt-name">더샵동래오피스텔</div><div class="apt-row"><div class="apt-bar-bg"><div class="apt-bar"></div></div><div class="apt-count">3대</div></div></div>
+            <div class="apt-card" data-n="25"><div class="apt-name">힐스테이트명륜트라디움</div><div class="apt-row"><div class="apt-bar-bg"><div class="apt-bar"></div></div><div class="apt-count">25대</div></div></div>
+            <div class="apt-card" data-n="20"><div class="apt-name">강변뜨란채</div><div class="apt-row"><div class="apt-bar-bg"><div class="apt-bar"></div></div><div class="apt-count">20대</div></div></div>
+          </div>
+          <div class="apt-total">
+            <div class="apt-total-label">동래구 전체 합계</div>
+            <div class="apt-total-val">335대</div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="service-item">
+      <div class="service-header" onclick="toggleSvc(this)">
+        <span class="service-num">⑤</span>
+        <span class="service-name">먹스타 인스타그램 인플루언서 협찬</span>
+        <span class="service-price">400,000~500,000원/팀</span>
+        <div class="service-arrow">+</div>
+      </div>
+      <div class="service-body"><div class="service-body-inner">
+        <table class="svc-table">
+          <thead><tr><th style="width:22%">항목</th><th>내용</th><th style="width:18%">금액</th></tr></thead>
+          <tbody>
+            <tr><td>맛집 전문 인플루언서</td><td>먹스타 맛집 전문 인플루언서 매칭·섭외 / 방문 촬영·콘텐츠 제작·인스타 게시</td><td class="pc">400,000~500,000원/팀</td></tr>
+          </tbody>
+        </table>
+        <div class="svc-note">※ 부산·동래 지역 맛집 인플루언서 우선 매칭 / 팔로워·콘텐츠 품질 기준 제시 가능</div>
+      </div></div>
+    </div>
+
+  </div>
+</section>
+
+<section id="estimate">
+  <div class="section-header fade-in">
+    <div class="section-label">03 — Estimate</div>
+    <h2 class="section-title">서비스 견적서</h2>
+    <p class="section-desc">VAT 별도 기준 / 광고 집행 예산(매체비)은 별도입니다</p>
+  </div>
+  <div class="est-grid fade-in">
+    <div class="est-block">
+      <div class="est-head">초기 세팅 비용 (1회성)</div>
+      <div class="est-row"><div class="est-label">① 네이버 플레이스 최적화<span class="est-badge">최초 1회</span></div><div class="est-val">350,000원</div></div>
+      <div class="est-row"><div class="est-label">② 네이버 검색광고 세팅<span class="est-badge">최초 1회</span></div><div class="est-val">300,000원</div></div>
+      <div class="est-total"><div class="est-total-label">초기 세팅 소계</div><div class="est-total-val">650,000원</div></div>
+    </div>
+    <div class="est-block">
+      <div class="est-head">월 운영 비용</div>
+      <div class="est-row"><div class="est-label">③ 방문 트래픽+저장<span class="est-badge">300명/일</span></div><div class="est-val">900,000원</div></div>
+      <div class="est-row"><div class="est-label">④ 영수증 리뷰<span class="est-badge">500건</span></div><div class="est-val">1,250,000원</div></div>
+      <div class="est-row"><div class="est-label">⑤ 블로그 리뷰<span class="est-badge">베이직 500건</span></div><div class="est-val">750,000원</div></div>
+      <div class="est-row"><div class="est-label">⑥ 엘리베이터 광고<span class="est-badge">100대/월</span></div><div class="est-val">1,000,000원</div></div>
+      <div class="est-row"><div class="est-label">⑦ 먹스타 인플루언서<span class="est-badge">1팀</span></div><div class="est-val">400,000~500,000원</div></div>
+      <div class="est-total"><div class="est-total-label">월 운영 예상 소계</div><div class="est-total-val">약 4,300,000원~</div></div>
+      <div class="est-note">※ 광고 매체비(네이버 검색광고·당근광고) 별도 / 영수증 리뷰 건수에 따라 변동</div>
+    </div>
+    <div class="est-block est-full">
+      <div class="est-full-inner">
+        <div>
+          <div class="sub-label">추가 지점 확장 비용</div>
+          <div class="est-row" style="border-bottom:1px solid var(--border)"><div class="est-label">플레이스 복사 등록 (추가 지점)</div><div class="est-val" style="color:var(--red)">100,000원/지점</div></div>
+          <div class="est-row"><div class="est-label">검색광고 추가 지점 세팅</div><div class="est-val" style="color:var(--red)">100,000원/지점</div></div>
+        </div>
+        <div>
+          <div class="sub-label">권장 블로그 타겟 키워드</div>
+          <div class="kw-tags">
+            <span class="kw-tag rec">동래밥집</span>
+            <span class="kw-tag rec">동래국밥</span>
+            <span class="kw-tag rec">미남역맛집</span>
+            <span class="kw-tag rec">온천동순대국</span>
+            <span class="kw-tag">동래맛집 ⚠</span>
+            <span class="kw-tag">부산수육</span>
+          </div>
+          <div style="margin-top:10px;font-size:11px;color:var(--gray)">※ 동래맛집은 경쟁이 높아 비추천 / 하이라이트 키워드 선점 권장</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="timeline">
+  <div class="section-header fade-in">
+    <div class="section-label">04 — Timeline</div>
+    <h2 class="section-title">프로젝트 진행 일정</h2>
+    <p class="section-desc">계약 후 D+21일 이내 전 항목 가동 완료</p>
+  </div>
+  <div class="tl-wrap fade-in">
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot"></div><div class="tl-step">1단계</div><div class="tl-period">D+1~3일</div></div>
+      <div class="tl-right"><div class="tl-task">플레이스 세팅</div><div class="tl-detail">네이버 플레이스 사진 편집·등록, 정보 최적화, 영수증 리뷰 상품 등록</div><div class="tl-out">플레이스 완성본</div></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot"></div><div class="tl-step">2단계</div><div class="tl-period">D+3~7일</div></div>
+      <div class="tl-right"><div class="tl-task">광고 세팅</div><div class="tl-detail">검색광고 키워드 발굴·캠페인 구조 설계·세팅, 당근광고 소재 제작·세팅</div><div class="tl-out">광고 캠페인 가동</div></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot"></div><div class="tl-step">3단계</div><div class="tl-period">D+7~14일</div></div>
+      <div class="tl-right"><div class="tl-task">트래픽 &amp; 리뷰 가동</div><div class="tl-detail">방문 트래픽 집행 시작, 블로그 1차 배포, 영수증 리뷰 유도 시작</div><div class="tl-out">트래픽·리뷰 가동</div></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot"></div><div class="tl-step">4단계</div><div class="tl-period">D+7~14일</div></div>
+      <div class="tl-right"><div class="tl-task">SNS 인플루언서</div><div class="tl-detail">먹스타 인플루언서 섭외·촬영·인스타 게시</div><div class="tl-out">SNS 콘텐츠 노출</div></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot"></div><div class="tl-step">5단계</div><div class="tl-period">D+14~21일</div></div>
+      <div class="tl-right"><div class="tl-task">엘리베이터 영상 가동</div><div class="tl-detail">엘리베이터 영상 제작·납품·송출 시작</div><div class="tl-out">영상 가동</div></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot" style="background:var(--dark);box-shadow:0 0 0 2px var(--dark)"></div><div class="tl-step" style="color:var(--dark)">월 운영</div><div class="tl-period">매월 지속</div></div>
+      <div class="tl-right"><div class="tl-task">지속 운영 및 최적화</div><div class="tl-detail">성과 분석·리포트, 광고 최적화, 블로그 정기 배포, 트래픽 관리</div><div class="tl-out" style="background:var(--light);border-color:var(--border);color:var(--mid)">월간 성과 리포트</div></div>
+    </div>
+  </div>
+  <p style="margin-top:24px;font-size:12px;color:var(--gray)">※ 동시 집행이 가능한 광고 상품의 경우 일정 조정하여 더 일찍 진행 가능합니다</p>
+</section>
+
+<section id="references">
+  <div class="section-header fade-in">
+    <div class="section-label">05 — References</div>
+    <h2 class="section-title">마그네이트코리아 관리 레퍼런스</h2>
+    <p class="section-desc">직접 운영 관리 중인 네이버 플레이스 레퍼런스</p>
+  </div>
+  <div class="ref-grid fade-in">
+    <a href="https://m.place.naver.com/restaurant/1212481537" target="_blank" class="ref-item"><div class="ref-brand">루아앤티그리 청사포</div><div class="ref-link">↗ 네이버 플레이스</div></a>
+    <a href="https://m.place.naver.com/restaurant/19502369" target="_blank" class="ref-item"><div class="ref-brand">외식1번가 부산본점</div><div class="ref-link">↗ 네이버 플레이스</div></a>
+    <a href="https://m.place.naver.com/restaurant/34044375" target="_blank" class="ref-item"><div class="ref-brand">외식1번가 덕천점</div><div class="ref-link">↗ 네이버 플레이스</div></a>
+    <a href="https://m.place.naver.com/restaurant/21053408" target="_blank" class="ref-item"><div class="ref-brand">외식1번가 연제점</div><div class="ref-link">↗ 네이버 플레이스</div></a>
+    <a href="https://m.place.naver.com/restaurant/16809677" target="_blank" class="ref-item"><div class="ref-brand">외식1번가 서부산점</div><div class="ref-link">↗ 네이버 플레이스</div></a>
+    <a href="https://m.place.naver.com/restaurant/1044106352" target="_blank" class="ref-item"><div class="ref-brand">외식1번가 해운대점</div><div class="ref-link">↗ 네이버 플레이스</div></a>
+    <a href="https://m.place.naver.com/restaurant/1153703723" target="_blank" class="ref-item"><div class="ref-brand">식당 3선 센텀점</div><div class="ref-link">↗ 네이버 플레이스</div></a>
+    <a href="https://m.place.naver.com/restaurant/1776846366" target="_blank" class="ref-item"><div class="ref-brand">식당 3선 연제점</div><div class="ref-link">↗ 네이버 플레이스</div></a>
+    <a href="https://m.place.naver.com/restaurant/2001094475" target="_blank" class="ref-item"><div class="ref-brand">식당 3선 금정점</div><div class="ref-link">↗ 네이버 플레이스</div></a>
+    <a href="https://m.place.naver.com/restaurant/36296504" target="_blank" class="ref-item"><div class="ref-brand">식당 3선 당리점</div><div class="ref-link">↗ 네이버 플레이스</div></a>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-header fade-in">
+    <div class="section-label">06 — About</div>
+    <h2 class="section-title">마그네이트코리아 소개</h2>
+    <p class="section-desc">7년 경력의 디지털 마케팅 &amp; 개발 에이전시</p>
+  </div>
+  <div class="about-grid fade-in">
+    <table class="about-table">
+      <tr><td>디지털 마케팅</td><td>네이버 플레이스·검색광고·SNS 광고 통합 운영 7년+</td></tr>
+      <tr><td>AI 콘텐츠</td><td>AI 기반 사진 편집, 영상 제작, 블로그 SEO 최적화</td></tr>
+      <tr><td>외식업 전문</td><td>카페·음식점 마케팅 다수 수행, 부산 지역 레퍼런스 보유</td></tr>
+      <tr><td>프랜차이즈</td><td>다지점 일괄 세팅·관리, 전국 지점 확장 대응 솔루션 보유</td></tr>
+      <tr><td>원스톱</td><td>기획·제작·운영·분석까지 원스톱 제공, 별도 외주 불필요</td></tr>
+    </table>
+    <div>
+      <div class="stat-box"><div class="stat-label">EXPERIENCE</div><div class="stat-num">7<span class="stat-unit">년+</span></div><div class="stat-desc">외식업·소상공인 마케팅 전문</div></div>
+      <div class="stat-box"><div class="stat-label">REFERENCES</div><div class="stat-num">30<span class="stat-unit">개+</span></div><div class="stat-desc">현재 관리 중인 플레이스</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contract">
+  <div class="section-header fade-in">
+    <div class="section-label">07 — Contract</div>
+    <h2 class="section-title">계약 안내</h2>
+  </div>
+  <div class="contract-grid fade-in">
+    <div class="contract-list">
+      <div class="contract-item"><div class="contract-bullet">01</div><div class="contract-text">계약금: 초기 세팅비 100% 선납 후 작업 착수</div></div>
+      <div class="contract-item"><div class="contract-bullet">02</div><div class="contract-text">월 운영비: 매월 초 선납 후 해당 월 집행</div></div>
+      <div class="contract-item"><div class="contract-bullet">03</div><div class="contract-text">광고 집행 예산(매체비): 별도 — 광고주 계정에 직접 충전</div></div>
+      <div class="contract-item"><div class="contract-bullet">04</div><div class="contract-text">세금계산서 발행 가능 (사업자 기준)</div></div>
+      <div class="contract-item"><div class="contract-bullet">05</div><div class="contract-text">추가 지점 확장 시 별도 견적 협의</div></div>
+    </div>
+    <div class="contact-box">
+      <div>
+        <div class="contact-sub">CONTACT</div>
+        <div class="contact-co">마그네이트코리아</div>
+      </div>
+      <div class="contact-info">
+        📞 <a href="tel:15338763">1533-8763</a><br>
+        🌐 <a href="http://www.magnatekorea.com" target="_blank">www.magnatekorea.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="closing fade-in">
+  <p class="closing-title">코리안 수육순대국의<br>성공적인 출발을 함께 만들어 드리겠습니다.</p>
+</div>
+
+<footer>
+  <div class="footer-logo"><span>MAGNATE</span> KOREA</div>
+  <div class="footer-copy">© 2026 Magnate Korea. All rights reserved.</div>
+</footer>
+
+<script>
+  function toggleSvc(header) {
+    const item = header.parentElement;
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.service-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) {
+      item.classList.add('open');
+      setTimeout(animateBars, 80);
+    }
+  }
+
+  function animateBars() {
+    const MAX = 100;
+    document.querySelectorAll('.apt-card').forEach(card => {
+      const n = parseInt(card.dataset.n) || 0;
+      const bar = card.querySelector('.apt-bar');
+      if (bar) bar.style.width = (n / MAX * 100) + '%';
+    });
+  }
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade-in').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
